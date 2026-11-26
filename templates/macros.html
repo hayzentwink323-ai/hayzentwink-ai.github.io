@@ -1,0 +1,50 @@
+{% macro tg_button(text, label, cls='btn btn-primary', extra='') %}
+<a class="{{ cls }}" href="{{ tg_link(text) }}" target="_blank" rel="noopener" {{ extra }}>{{ label }}</a>
+{% endmacro %}
+
+{% macro price_block(p) %}
+<div class="price">
+  {% for line in price_lines(p.price) %}
+  <span class="price-line">{{ line }}</span>
+  {% endfor %}
+</div>
+{% if p.price_note %}<p class="price-note">{{ p.price_note }}</p>{% endif %}
+{% endmacro %}
+
+{% macro product_card(p, prefix="") %}
+<article class="card">
+  <a class="card-media" href="{{ prefix }}product/{{ p.id }}.html">
+    {% if p.images %}
+    <img src="{{ prefix }}{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" loading="lazy" decoding="async">
+    {% else %}
+    <div class="card-media-empty">Фото нет</div>
+    {% endif %}
+  </a>
+  <div class="card-body">
+    <p class="card-kicker">{{ p.subtitle }}</p>
+    <h3 class="card-title"><a href="{{ prefix }}product/{{ p.id }}.html">{{ p.title }}</a></h3>
+    <p class="card-text">{{ p.summary }}</p>
+    <div class="card-foot">
+      <div class="card-price">
+        {% if p.price %}
+          {% for line in price_lines(p.price) %}<span>{{ line }}</span>{% endfor %}
+        {% else %}
+          <span class="muted">Цена по запросу</span>
+        {% endif %}
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ prefix }}product/{{ p.id }}.html">Подробнее</a>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro meta_list(label, items) %}
+{% if items %}
+<div class="spec">
+  <h3 class="spec-title">{{ label }}</h3>
+  <ul class="spec-list">
+    {% for it in items %}<li>{{ it }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endmacro %}

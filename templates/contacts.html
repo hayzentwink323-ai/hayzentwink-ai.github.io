@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span><span>Контакты</span></nav>
+    <h1>Контакты</h1>
+    <p class="lead narrow">Связаться с мастерской можно в Telegram. Ниже — проверенные публичные страницы Валентины и канала «Лавка Гуси-Лебеди».</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap contact-grid">
+    <article class="contact-card contact-card-main">
+      <p class="eyebrow">Заказы и вопросы</p>
+      <h2>Telegram · @{{ site.telegram_username }}</h2>
+      <p>Личные сообщения Валентине: наличие, цены, состав, доставка и оплата.</p>
+      <a class="btn btn-primary btn-lg" href="{{ tg_link(site.order_default_text) }}" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3c.3-1.2-.9-2.2-2-1.7L2.7 9.5c-1.2.5-1.1 2.2.1 2.6l4.7 1.4 1.8 5.7c.3 1.1 1.7 1.4 2.5.6l2.5-2.4 4.7 3.4c1 .7 2.4.2 2.6-1l2.3-15.5zM8.7 12.7l9.2-5.9c.3-.2.6.2.4.4l-7.5 7-.3 3-1.8-4.5z"/></svg>
+        Написать в Telegram
+      </a>
+      <p class="buy-note">Ссылка открывает чат с подготовленным текстом. Сообщение уйдёт только после того, как вы его проверите и отправите.</p>
+    </article>
+
+    <div class="contact-links">
+      <h2>Публичные страницы</h2>
+      <ul class="link-list">
+        <li>
+          <a href="{{ site.channel_url }}" target="_blank" rel="noopener">
+            <span class="link-title">Канал мастерской «Лавка Гуси-Лебеди»</span>
+            <span class="link-url">t.me/lavkagl</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ site.about_url }}" target="_blank" rel="noopener">
+            <span class="link-title">Публикация «Моя история»</span>
+            <span class="link-url">t.me/lavkagl/704</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ site.telegram_url }}" target="_blank" rel="noopener">
+            <span class="link-title">Профиль Валентины</span>
+            <span class="link-url">t.me/lavkagu</span>
+          </a>
+        </li>
+      </ul>
+
+      <h2 class="mt">Где находится мастерская</h2>
+      <p>Пятигорск, Кавказские Минеральные Воды. Адрес для визита и самовывоза уточняйте у Валентины в переписке: публичного адреса мастерской на сайте нет.</p>
+
+      <h2 class="mt">Что сайт не делает</h2>
+      <p class="muted">Не принимает оплату, не собирает персональные данные, не использует аналитику и не отправляет сообщения автоматически. Все заказы — в переписке в Telegram.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

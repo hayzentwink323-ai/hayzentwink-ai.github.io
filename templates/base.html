@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="https://lavka-gusi-lebedi.example/{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b3b32'/%3E%3Cpath d='M32 14c6 8 14 12 14 22a14 14 0 0 1-28 0c0-10 8-14 14-22z' fill='%23f3ece1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '../' if page == 'product' else '' }}assets/style.css">
+</head>
+<body class="page-{{ page }}">
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '../index.html' if page == 'product' else 'index.html' }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="38" height="38"><rect width="48" height="48" rx="12" fill="#7b3b32"/><path d="M24 9c5 7 11 10 11 18a11 11 0 0 1-22 0c0-8 6-11 11-18z" fill="#f3ece1"/><path d="M24 17c2.4 3.6 5.2 5.4 5.2 9.4A5.2 5.2 0 0 1 24 31.6a5.2 5.2 0 0 1-5.2-5.2c0-4 2.8-5.8 5.2-9.4z" fill="#7b3b32" opacity=".18"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Лавка Гуси-Лебеди</span>
+        <span class="brand-sub">натуральная косметика · КМВ</span>
+      </span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <label for="nav-toggle" class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="{{ '../catalog.html' if page == 'product' else 'catalog.html' }}" {{ 'aria-current="page"'|safe if page == 'catalog' }}>Каталог</a>
+      <a href="{{ '../about.html' if page == 'product' else 'about.html' }}" {{ 'aria-current="page"'|safe if page == 'about' }}>О мастерской</a>
+      <a href="{{ '../how-to-order.html' if page == 'product' else 'how-to-order.html' }}" {{ 'aria-current="page"'|safe if page == 'order' }}>Как заказать</a>
+      <a href="{{ '../contacts.html' if page == 'product' else 'contacts.html' }}" {{ 'aria-current="page"'|safe if page == 'contacts' }}>Контакты</a>
+      <a class="nav-cta" href="{{ tg_link(site.order_default_text) }}" target="_blank" rel="noopener">Написать в Telegram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-col">
+      <p class="footer-brand">Лавка Гуси-Лебеди</p>
+      <p class="muted">Мастерская натуральной косметики Валентины Рыженковой.<br>Кавказские Минеральные Воды, Пятигорск.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Разделы</p>
+      <ul class="footer-links">
+        <li><a href="{{ '../catalog.html' if page == 'product' else 'catalog.html' }}">Каталог</a></li>
+        <li><a href="{{ '../about.html' if page == 'product' else 'about.html' }}">О мастерской</a></li>
+        <li><a href="{{ '../how-to-order.html' if page == 'product' else 'how-to-order.html' }}">Как заказать</a></li>
+        <li><a href="{{ '../contacts.html' if page == 'product' else 'contacts.html' }}">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Связь</p>
+      <ul class="footer-links">
+        <li><a href="{{ site.telegram_url }}" target="_blank" rel="noopener">Telegram @{{ site.telegram_username }}</a></li>
+        <li><a href="{{ site.channel_url }}" target="_blank" rel="noopener">Канал мастерской</a></li>
+        <li><a href="{{ site.about_url }}" target="_blank" rel="noopener">Публикация «Моя история»</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="muted small">Информация о товарах и ценах собрана из публикаций мастерской в Telegram; даты публикаций указаны на страницах товаров. Наличие, цена и условия доставки уточняются у Валентины в переписке.</p>
+    <p class="muted small">Сайт не собирает персональные данные и не принимает оплату.</p>
+  </div>
+</footer>
+<script src="{{ '../' if page == 'product' else '' }}assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span><span>Каталог</span></nav>
+    <h1>Каталог мастерской</h1>
+    <p class="lead narrow">В каталоге {{ total }} позиций, о которых мастерская писала публично. Наличие и цены меняются от партии к партии — их подтверждает Валентина в Telegram. Откройте товар, чтобы увидеть состав, объём, цену из публикации и написать мастеру.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Фильтр по категориям" data-filters>
+      <button class="chip is-active" type="button" data-filter="all">Все товары <span class="chip-count">{{ total }}</span></button>
+      {% for c in visible_categories %}
+      <button class="chip" type="button" data-filter="{{ c.id }}">{{ c.title }} <span class="chip-count">{{ by_cat[c.id]|length }}</span></button>
+      {% endfor %}
+    </div>
+
+    {% for c in visible_categories %}
+    <section class="category-section" id="{{ c.id }}" data-category="{{ c.id }}">
+      <div class="category-head">
+        <h2>{{ c.title }}</h2>
+        <p>{{ c.description }}</p>
+      </div>
+      <div class="product-grid">
+        {% for p in by_cat[c.id] %}
+          {{ m.product_card(p) }}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <div class="catalog-note">
+      <h2>Что уточнить у мастерской</h2>
+      <p>Мастерская варит небольшими партиями и публикует новинки в Telegram: сезонные кремы, новые сорта мыла, виды гидролатов. Если нужного средства нет в списке или не хватает данных о составе и объёме, напишите Валентине — она подтвердит наличие и пришлёт актуальную информацию.</p>
+      <a class="btn btn-primary" href="{{ tg_link('Здравствуйте! Подскажите, пожалуйста, что сейчас есть в наличии и какие цены актуальны.') }}" target="_blank" rel="noopener">Спросить о наличии в Telegram</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

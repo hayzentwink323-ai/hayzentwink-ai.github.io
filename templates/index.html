@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Мастерская натуральной косметики · Пятигорск</p>
+      <h1>Косметика, мыло и гидролаты,<br>сваренные вручную на Кавказских Минеральных Водах</h1>
+      <p class="lead">«Лавка Гуси-Лебеди» — мастерская Валентины Рыженковой. Здесь варят кремы и шампуни, делают мыло и гидролаты, собирают ресурсные духи на эфирных маслах. Каталог собран по публикациям мастерской — с составами, объёмами и ценами, которые она указывала сама.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="catalog.html">Перейти в каталог</a>
+        <a class="btn btn-outline btn-lg" href="{{ tg_link(site.order_default_text) }}" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3c.3-1.2-.9-2.2-2-1.7L2.7 9.5c-1.2.5-1.1 2.2.1 2.6l4.7 1.4 1.8 5.7c.3 1.1 1.7 1.4 2.5.6l2.5-2.4 4.7 3.4c1 .7 2.4.2 2.6-1l2.3-15.5zM8.7 12.7l9.2-5.9c.3-.2.6.2.4.4l-7.5 7-.3 3-1.8-4.5z"/></svg>
+          Написать Валентине
+        </a>
+      </div>
+      <p class="hero-note">Заказы принимаются в переписке в Telegram. Оплата и доставка — по договорённости с мастерской.</p>
+    </div>
+    <div class="hero-visual">
+      <figure class="hero-photo">
+        <img src="images/krem-lavanda-korzina.jpg" alt="Баночки крема с лавандой в корзине — фотография мастерской «Лавка Гуси-Лебеди»" width="900" height="1600">
+      </figure>
+      <figure class="hero-photo small">
+        <img src="images/shampun-rozmarin.jpg" alt="Твёрдый шампунь «Розмарин» в руках — фотография мастерской" width="900" height="1600">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Что делает мастерская</h2>
+      <p class="section-lead">Валентина называет в своих публикациях кремы и шампуни, а также мыло, гидролаты и эфирные масла. В каталоге — только те позиции, для которых есть опубликованное название и описание.</p>
+    </div>
+    <div class="category-grid">
+      {% for c in visible_categories %}
+      <a class="category-card" href="catalog.html#{{ c.id }}">
+        <div class="category-media"><img src="{{ c.image }}" alt="{{ c.image_alt }}" loading="lazy" decoding="async"></div>
+        <div class="category-body">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.description }}</p>
+          <span class="category-count">{{ by_cat[c.id]|length }} {{ 'позиция' if by_cat[c.id]|length == 1 else ('позиции' if by_cat[c.id]|length < 5 else 'позиций') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head split">
+      <div>
+        <h2>Из каталога</h2>
+        <p class="section-lead">Несколько позиций из разных категорий. Полный список с составами — в каталоге.</p>
+      </div>
+      <a class="link-arrow" href="catalog.html">Смотреть весь каталог →</a>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+        {{ m.product_card(p) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap maker">
+    <figure class="maker-photo">
+      <img src="images/masterskaya.jpg" alt="Валентина Рыженкова в мастерской — фотография мастерской" loading="lazy" decoding="async">
+    </figure>
+    <div class="maker-copy">
+      <h2>О мастерской</h2>
+      <p>Валентина Рыженкова училась в РХТУ им. Менделеева, начинала с мыловарения, а позже обучилась делать кремы, шампуни и другие средства для детей и взрослых. Так появилась «Лавка Гуси-Лебеди».</p>
+      <p>Сейчас мастерская работает в Пятигорске: варит небольшие партии, участвует в местных маркетах и проводит мастер-классы. Эфирные масла Валентина использует, чтобы обогащать кремы и шампуни, и отдельно консультирует по маслам doTERRA.</p>
+      <a class="btn btn-outline" href="about.html">Подробнее о мастерской</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap order-cta">
+    <div>
+      <h2>Как заказать</h2>
+      <p>Наличие, цену и способ получения Валентина подтверждает в переписке. На сайте нет корзины и оплаты — так мастерская сохраняет возможность подобрать средство и обсудить детали лично.</p>
+    </div>
+    <div class="order-cta-actions">
+      <a class="btn btn-light btn-lg" href="{{ tg_link(site.order_default_text) }}" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-quiet btn-lg" href="how-to-order.html">Как проходит заказ</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

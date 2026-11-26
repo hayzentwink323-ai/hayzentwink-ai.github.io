@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+
+{% block content %}
+<section class="page-head page-head-compact">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a><span>/</span>
+      <a href="../catalog.html">Каталог</a><span>/</span>
+      <a href="../catalog.html#{{ category.id }}">{{ category.title }}</a><span>/</span>
+      <span>{{ p.title }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="product-layout">
+      <div class="gallery" data-gallery>
+        <div class="gallery-main">
+          <img src="../{{ p.images[0].src }}" alt="{{ p.images[0].alt }}" id="gallery-img" width="900" height="1200">
+        </div>
+        {% if p.images|length > 1 %}
+        <div class="gallery-thumbs">
+          {% for img in p.images %}
+          <button class="thumb {{ 'is-active' if loop.first }}" type="button" data-src="../{{ img.src }}" data-alt="{{ img.alt }}" aria-label="Показать фото {{ loop.index }}">
+            <img src="../{{ img.src }}" alt="" loading="lazy">
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if p.image_disclaimer %}<p class="photo-note">{{ p.image_disclaimer }}</p>{% endif %}
+        <p class="photo-note">Фотографии — из публикаций мастерской в Telegram. Материалы используются для проекта сайта; разрешение на публикацию уточняется у автора.</p>
+      </div>
+
+      <div class="product-info">
+        <p class="eyebrow">{{ category.title }}</p>
+        <h1>{{ p.title }}</h1>
+        <p class="product-sub">{{ p.subtitle }}</p>
+        <p class="product-summary">{{ p.summary }}</p>
+
+        <div class="buy-box">
+          {{ m.price_block(p) }}
+          <dl class="facts">
+            {% if p.volume %}<div><dt>Объём / вес</dt><dd>{{ p.volume }}</dd></div>{% endif %}
+            <div><dt>Источник</dt><dd><a href="{{ p.source.url }}" target="_blank" rel="noopener">Публикация от {{ p.source.date }}</a></dd></div>
+          </dl>
+          <a class="btn btn-primary btn-lg btn-block" href="{{ tg_link(p.order_text) }}" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3c.3-1.2-.9-2.2-2-1.7L2.7 9.5c-1.2.5-1.1 2.2.1 2.6l4.7 1.4 1.8 5.7c.3 1.1 1.7 1.4 2.5.6l2.5-2.4 4.7 3.4c1 .7 2.4.2 2.6-1l2.3-15.5zM8.7 12.7l9.2-5.9c.3-.2.6.2.4.4l-7.5 7-.3 3-1.8-4.5z"/></svg>
+            Уточнить в Telegram
+          </a>
+          <p class="buy-note">Откроется чат с Валентиной (@{{ site.telegram_username }}) с готовым текстом обращения. Сообщение отправится только после того, как вы его проверите и нажмёте «Отправить».</p>
+        </div>
+
+        <div class="specs">
+          {{ m.meta_list('Состав', p.composition) }}
+          {{ m.meta_list('Назначение', p.purpose) }}
+          {{ m.meta_list('Способ применения', p.usage) }}
+          {% if p.notes %}
+          <div class="spec">
+            <h3 class="spec-title">Важно знать</h3>
+            <ul class="spec-list">
+              {% for n in p.notes %}<li>{{ n }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="related">
+      <h2>Ещё из категории «{{ category.title }}»</h2>
+      <div class="product-grid">
+        {% for r in related %}{{ m.product_card(r, "../") }}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="product-disclaimer">
+      <p>Цены, состав и наличие приведены по публикации мастерской от {{ p.source.date }}. Мастерская работает небольшими партиями: характеристики и цену подтверждает Валентина в переписке. Сведения о свойствах — это описание самой мастерской, а не медицинские утверждения.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
